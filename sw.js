@@ -1,6 +1,6 @@
-// Sertanejo vs Funk (svf-v1): cópia do Luna vs Bolt. So apaga caches deste jogo (svf-).
-const CACHE = 'svf-v1';
-const FILES = ['./', './index.html', './hark.css', './hark-hero.css', './hark.js', './chars.js', './controls.js', './bg.jpg', './sert_idle.webp', './sert_beam.webp', './sert_missile.webp', './funk_idle.webp', './funk_beam.webp', './funk_missile.webp', './gun_sert.webp', './gun_funk.webp', './holster_sert.webp', './holster_funk.webp', './gift_rosa.webp', './gift_perfume.webp', './gift_gg.webp', './gift_pimenta.webp', './manifest.json', './icon-v2-192.png', './icon-v2-512.png', './icon-v2-maskable-512.png'];
+// Sertanejo vs Funk (svf-v2): cópia do Luna vs Bolt. So apaga caches deste jogo (svf-).
+const CACHE = 'svf-v2';
+const FILES = ['./', './index.html', './hark.css', './hark-hero.css', './hark.js', './chars.js', './controls.js', './bg.jpg', './sert_idle.webp', './sert_beam.webp', './sert_missile.webp', './funk_idle.webp', './funk_beam.webp', './funk_missile.webp', './gift_rosa.webp', './gift_perfume.webp', './gift_gg.webp', './gift_pimenta.webp', './manifest.json', './icon-v2-192.png', './icon-v2-512.png', './icon-v2-maskable-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k.startsWith('svf-')).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
